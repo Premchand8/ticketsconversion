@@ -174,9 +174,9 @@ async function main() {
   }
 
   const blob = await buildTravelWorkbook({ bookings, passengers });
-  const buffer = Buffer.from(await blob.arrayBuffer());
+  const arrayBuffer = await blob.arrayBuffer();
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(buffer);
+  await wb.xlsx.load(arrayBuffer);
 
   const complete = wb.getWorksheet("Complete Data")!;
   const train = wb.getWorksheet("Train Bookings")!;
